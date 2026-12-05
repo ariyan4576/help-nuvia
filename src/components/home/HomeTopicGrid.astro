@@ -1,0 +1,98 @@
+---
+import { getPublishedTopics } from '@/config/help-topics.config';
+import { getUiStrings } from '@/i18n/ui-strings';
+import type { Locale } from '@/config/site.config';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const ui = getUiStrings(locale);
+const topics = getPublishedTopics();
+---
+
+<section class="topic-grid" aria-labelledby="topic-grid-title">
+  <h2 id="topic-grid-title">{ui.home.browseTopics}</h2>
+  <ul>
+    {
+      topics.map((topic) => {
+        const Icon = topic.icon;
+        return (
+          <li>
+            <a class="topic-card" href={`/${locale}/${topic.slug}/`}>
+              <span class="topic-card__icon">
+                <Icon size={22} aria-hidden="true" />
+              </span>
+              <span class="topic-card__text">
+                <strong>{topic.title[locale]}</strong>
+                <span>{topic.description[locale]}</span>
+              </span>
+            </a>
+          </li>
+        );
+      })
+    }
+  </ul>
+</section>
+
+<style>
+  .topic-grid h2 {
+    margin: 2rem 0 1rem;
+    font-size: var(--sl-text-xl);
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+    gap: 1rem;
+  }
+  li {
+    margin: 0;
+  }
+  .topic-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
+    height: 100%;
+    padding: 1rem 1.1rem;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 0.75rem;
+    background: var(--sl-color-gray-6);
+    color: inherit;
+    text-decoration: none;
+    transition: border-color 0.15s ease, transform 0.15s ease;
+  }
+  .topic-card:hover {
+    border-color: var(--sl-color-accent);
+    transform: translateY(-2px);
+  }
+  .topic-card__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 0.65rem;
+    background: var(--sl-color-accent-low);
+    color: var(--sl-color-accent-high);
+  }
+  .topic-card__text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    min-width: 0;
+  }
+  .topic-card__text strong {
+    color: var(--sl-color-white);
+    font-size: var(--sl-text-base);
+  }
+  .topic-card__text span {
+    color: var(--sl-color-gray-2);
+    font-size: var(--sl-text-sm);
+    line-height: 1.45;
+  }
+</style>
