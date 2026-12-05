@@ -20,8 +20,12 @@ export const SITE = {
     copyright: '/copyright-policy',
   },
   // Turn a feature on only after its page exists
-  features: {
-    contactPage: false,
+    features: {
+    contactPage: true,
+  },
+  // Promise shown on the contact page. Only promise what the team can keep.
+  support: {
+    responseBusinessDays: 3,
   },
 } as const;
 
