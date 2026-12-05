@@ -1,9 +1,5 @@
 import { ChevronRight } from 'lucide-react';
-import {
-  ASSISTANT_STARTER_TOPICS,
-  isStarterLocaleReady,
-  type AssistantStarterTopic,
-} from '@/config/assistant-starters.config';
+import { ASSISTANT_STARTER_TOPICS, type AssistantStarterTopic } from '@/config/assistant-starters.config';
 import type { Locale } from '@/config/site.config';
 import type { AssistantStrings } from '@/i18n/assistant-strings';
 
@@ -17,19 +13,8 @@ interface Props {
 }
 
 export function AssistantStarterTopics({ locale, strings, topic, onSelectTopic, onAsk, disabled }: Props) {
-  // No ready-made questions for this language yet: show a plain intro
-  if (!isStarterLocaleReady(locale)) {
-    return (
-      <div className="assistant__intro">
-        <h3 className="assistant__intro-title">{strings.heroTitle}</h3>
-        <p className="assistant__intro-text">{strings.introHint}</p>
-        <p className="assistant__notice">{strings.autoReplyNotice}</p>
-      </div>
-    );
-  }
-
+  // Step 2: the questions of the chosen topic
   if (topic) {
-    const questions = topic.questions[locale] ?? [];
     return (
       <div className="assistant__starters">
         <button type="button" className="assistant__link-btn" onClick={() => onSelectTopic(null)}>
@@ -37,7 +22,7 @@ export function AssistantStarterTopics({ locale, strings, topic, onSelectTopic, 
         </button>
         <p className="assistant__topic-title">{topic.label[locale]}</p>
         <ul className="assistant__question-list">
-          {questions.map((question) => (
+          {topic.questions[locale].map((question) => (
             <li key={question}>
               <button
                 type="button"
@@ -55,18 +40,19 @@ export function AssistantStarterTopics({ locale, strings, topic, onSelectTopic, 
     );
   }
 
+  // Step 1: the main issue types
   return (
     <div className="assistant__starters">
       <div className="assistant__intro">
-        <h3 className="assistant__intro-title">{strings.heroTitle}</h3>
-        <p className="assistant__intro-text">{strings.heroSubtitle}</p>
+        <h2 className="assistant__intro-title">{strings.heroTitle}</h2>
+        <h2 className="assistant__intro-title">{strings.heroSubtitle}</h2>
       </div>
       <div className="assistant__topic-grid">
         {ASSISTANT_STARTER_TOPICS.map((item) => {
           const Icon = item.icon;
           return (
             <button key={item.id} type="button" className="assistant__topic" onClick={() => onSelectTopic(item)}>
-              <Icon size={22} aria-hidden="true" />
+              <Icon size={22} color={item.color} aria-hidden="true" />
               <span>{item.label[locale]}</span>
             </button>
           );
