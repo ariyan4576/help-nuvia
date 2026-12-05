@@ -4,7 +4,10 @@ import starlight from '@astrojs/starlight';
 import react from '@astrojs/react';
 
 export default defineConfig({
-  site: 'https://nuvia-help.pages.dev',
+    site: 'https://help-nuvia.pages.dev',
+  redirects: {
+    '/': '/en/',
+  },
   integrations: [
     react(),
     starlight({
