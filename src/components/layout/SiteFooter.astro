@@ -12,6 +12,7 @@ const year = new Date().getFullYear();
 const pathParts = Astro.url.pathname.split('/').filter(Boolean);
 const articleSlug = pathParts.slice(1).join('/');
 const showFeedback = pathParts.length >= 3 && pathParts[0] === locale;
+const isContactPage = pathParts[1] === 'contact';
 
 const appLink = (path: string) => `${SITE.appUrl}${path}`;
 
@@ -36,7 +37,7 @@ const legalLinks = [
   )
 }
 
-<section class="help-cta" aria-labelledby="help-cta-title">
+<section class="help-cta" aria-labelledby="help-cta-title" hidden={isContactPage}>
   <span class="help-cta__icon">
     <LifeBuoy size={22} aria-hidden="true" />
   </span>
@@ -74,6 +75,10 @@ const legalLinks = [
 </nav>
 
 <style>
+  .help-cta[hidden] {
+    display: none;
+  }
+
   .help-cta {
     display: flex;
     flex-wrap: wrap;
