@@ -1,5 +1,4 @@
 ---
-import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 import AssistantChat from '@/components/assistant/AssistantChat';
 import { LOCALES, getSupportHandoffHref, toLocale } from '@/config/site.config';
 import { getAssistantStrings } from '@/i18n/assistant-strings';
@@ -12,18 +11,43 @@ const locale = toLocale(Astro.params.lang);
 const strings = getAssistantStrings(locale);
 ---
 
-<StarlightPage
-  frontmatter={{
-    title: strings.pageTitle,
-    description: strings.pageDescription,
-    template: 'splash',
-    tableOfContents: false,
-  }}
->
-  <AssistantChat
-    client:load
-    locale={locale}
-    strings={strings}
-    handoffHref={getSupportHandoffHref(locale)}
-  />
-</StarlightPage>
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content={strings.pageDescription} />
+    <title>{strings.pageTitle}</title>
+    <link rel="icon" href="/favicon.png" />
+    <!-- Use the same light/dark choice the visitor made on the Help Center -->
+    <script is:inline>
+      (function () {
+        try {
+          var stored = localStorage.getItem('starlight-theme');
+          var dark = stored
+            ? stored === 'dark'
+            : window.matchMedia('(prefers-color-scheme: dark)').matches;
+          document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <AssistantChat
+      client:load
+      locale={locale}
+      strings={strings}
+      homeHref={`/${locale}/`}
+      handoffHref={getSupportHandoffHref(locale)}
+    />
+  </body>
+</html>
+
+<style is:global>
+  html,
+  body {
+    margin: 0;
+    height: 100%;
+  }
+</style>
