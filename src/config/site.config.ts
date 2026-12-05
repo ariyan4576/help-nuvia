@@ -24,3 +24,11 @@ export const SITE = {
     contactPage: false,
   },
 } as const;
+
+
+// Where the assistant's "Contact support team" button leads
+export function getSupportHandoffHref(locale: Locale): string {
+  return SITE.features.contactPage
+    ? `/${locale}/contact/`
+    : `${SITE.appUrl}${SITE.paths.reportProblem}`;
+}
