@@ -1,0 +1,29 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import AssistantChat from '@/components/assistant/AssistantChat';
+import { LOCALES, getSupportHandoffHref, toLocale } from '@/config/site.config';
+import { getAssistantStrings } from '@/i18n/assistant-strings';
+
+export function getStaticPaths() {
+  return LOCALES.map((lang) => ({ params: { lang } }));
+}
+
+const locale = toLocale(Astro.params.lang);
+const strings = getAssistantStrings(locale);
+---
+
+<StarlightPage
+  frontmatter={{
+    title: strings.pageTitle,
+    description: strings.pageDescription,
+    template: 'splash',
+    tableOfContents: false,
+  }}
+>
+  <AssistantChat
+    client:load
+    locale={locale}
+    strings={strings}
+    handoffHref={getSupportHandoffHref(locale)}
+  />
+</StarlightPage>
