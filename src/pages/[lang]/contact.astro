@@ -1,0 +1,30 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import ContactForm from '@/components/contact/ContactForm';
+import { LOCALES, SITE, toLocale } from '@/config/site.config';
+import { getContactStrings } from '@/i18n/contact-strings';
+
+export function getStaticPaths() {
+  return LOCALES.map((lang) => ({ params: { lang } }));
+}
+
+const locale = toLocale(Astro.params.lang);
+const strings = getContactStrings(locale);
+---
+
+<StarlightPage
+  frontmatter={{
+    title: strings.pageTitle,
+    description: strings.pageDescription,
+    template: 'splash',
+    tableOfContents: false,
+  }}
+>
+  <ContactForm
+    client:load
+    locale={locale}
+    strings={strings}
+    responseDays={SITE.support.responseBusinessDays}
+    privacyHref={`${SITE.appUrl}${SITE.paths.privacy}`}
+  />
+</StarlightPage>
