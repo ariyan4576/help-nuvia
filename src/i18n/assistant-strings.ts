@@ -5,9 +5,9 @@ export interface AssistantStrings {
   pageTitle: string;
   pageDescription: string;
   botName: string;
+  backLabel: string;
   heroTitle: string;
   heroSubtitle: string;
-  introHint: string;
   allTopics: string;
   placeholder: string;
   send: string;
@@ -22,12 +22,12 @@ export interface AssistantStrings {
 }
 
 const en: AssistantStrings = {
-  pageTitle: 'Ask the Nuvia Assistant',
+  pageTitle: 'Nuvia Help Assistant',
   pageDescription: 'Get quick answers about using Nuvia.',
   botName: 'Nuvia Help Assistant',
+  backLabel: 'Back to Help Center',
   heroTitle: "We're here to help!",
   heroSubtitle: 'Select an issue type.',
-  introHint: 'Type your question below and the assistant will reply.',
   allTopics: '← All issue types',
   placeholder: 'Send a message…',
   send: 'Send',
@@ -49,12 +49,12 @@ const en: AssistantStrings = {
 };
 
 const bn: AssistantStrings = {
-  pageTitle: 'Nuvia সহকারীকে জিজ্ঞেস করুন',
+  pageTitle: 'Nuvia হেল্প অ্যাসিস্ট্যান্ট',
   pageDescription: 'Nuvia ব্যবহার নিয়ে দ্রুত উত্তর পান।',
   botName: 'Nuvia হেল্প অ্যাসিস্ট্যান্ট',
+  backLabel: 'হেল্প সেন্টারে ফিরুন',
   heroTitle: 'আমরা সাহায্য করতে আছি!',
   heroSubtitle: 'সমস্যার ধরন বেছে নিন।',
-  introHint: 'নিচে আপনার প্রশ্ন লিখুন, সহকারী উত্তর দেবে।',
   allTopics: '← সব সমস্যার ধরন',
   placeholder: 'বার্তা লিখুন…',
   send: 'পাঠান',
