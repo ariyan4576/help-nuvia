@@ -3,10 +3,15 @@ import Default from '@astrojs/starlight/components/Footer.astro';
 import { LifeBuoy, Flag, Mail } from 'lucide-react';
 import { SITE, toLocale } from '@/config/site.config';
 import { getUiStrings } from '@/i18n/ui-strings';
+import ArticleFeedbackWidget from '@/components/feedback/ArticleFeedbackWidget';
 
 const locale = toLocale(Astro.locals.starlightRoute.locale);
 const ui = getUiStrings(locale);
 const year = new Date().getFullYear();
+
+const pathParts = Astro.url.pathname.split('/').filter(Boolean);
+const articleSlug = pathParts.slice(1).join('/');
+const showFeedback = pathParts.length >= 3 && pathParts[0] === locale;
 
 const appLink = (path: string) => `${SITE.appUrl}${path}`;
 
@@ -19,6 +24,17 @@ const legalLinks = [
 ---
 
 <Default {...Astro.props}><slot /></Default>
+
+{
+  showFeedback && (
+    <ArticleFeedbackWidget
+      client:visible
+      articleSlug={articleSlug}
+      locale={locale}
+      strings={ui.feedback}
+    />
+  )
+}
 
 <section class="help-cta" aria-labelledby="help-cta-title">
   <span class="help-cta__icon">
