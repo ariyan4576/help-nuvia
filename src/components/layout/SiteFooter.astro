@@ -1,0 +1,146 @@
+---
+import Default from '@astrojs/starlight/components/Footer.astro';
+import { LifeBuoy, Flag, Mail } from 'lucide-react';
+import { SITE, toLocale } from '@/config/site.config';
+import { getUiStrings } from '@/i18n/ui-strings';
+
+const locale = toLocale(Astro.locals.starlightRoute.locale);
+const ui = getUiStrings(locale);
+const year = new Date().getFullYear();
+
+const appLink = (path: string) => `${SITE.appUrl}${path}`;
+
+const legalLinks = [
+  { label: ui.footer.privacy, href: appLink(SITE.paths.privacy) },
+  { label: ui.footer.terms, href: appLink(SITE.paths.terms) },
+  { label: ui.footer.guidelines, href: appLink(SITE.paths.guidelines) },
+  { label: ui.footer.copyright, href: appLink(SITE.paths.copyright) },
+];
+---
+
+<Default {...Astro.props}><slot /></Default>
+
+<section class="help-cta" aria-labelledby="help-cta-title">
+  <span class="help-cta__icon">
+    <LifeBuoy size={22} aria-hidden="true" />
+  </span>
+  <div class="help-cta__body">
+    <h2 id="help-cta-title">{ui.footer.stillNeedHelp}</h2>
+    <p>{ui.footer.stillNeedHelpText}</p>
+  </div>
+  <div class="help-cta__actions">
+    <a class="btn btn--primary" href={appLink(SITE.paths.reportProblem)} rel="noopener">
+      <Flag size={16} aria-hidden="true" />
+      {ui.footer.reportInApp}
+    </a>
+    {
+      SITE.features.contactPage && (
+        <a class="btn" href={`/${locale}/contact/`}>
+          <Mail size={16} aria-hidden="true" />
+          {ui.footer.contactUs}
+        </a>
+      )
+    }
+  </div>
+</section>
+
+<nav class="legal" aria-label="Legal">
+  <ul>
+    {
+      legalLinks.map((link) => (
+        <li>
+          <a href={link.href} rel="noopener">{link.label}</a>
+        </li>
+      ))
+    }
+  </ul>
+  <p>© {year} {SITE.name}. {ui.footer.rights}</p>
+</nav>
+
+<style>
+  .help-cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.25rem;
+    margin-top: 2.5rem;
+    padding: 1.25rem 1.5rem;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 0.9rem;
+    background: var(--sl-color-gray-6);
+  }
+  .help-cta__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 999px;
+    background: var(--sl-color-accent-low);
+    color: var(--sl-color-accent-high);
+  }
+  .help-cta__body {
+    flex: 1 1 16rem;
+  }
+  .help-cta__body h2 {
+    margin: 0;
+    font-size: var(--sl-text-lg);
+    color: var(--sl-color-white);
+  }
+  .help-cta__body p {
+    margin: 0.25rem 0 0;
+    color: var(--sl-color-gray-2);
+    font-size: var(--sl-text-sm);
+  }
+  .help-cta__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.55rem 1rem;
+    border: 1px solid var(--sl-color-gray-4);
+    border-radius: 999px;
+    color: var(--sl-color-white);
+    font-size: var(--sl-text-sm);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .btn:hover {
+    border-color: var(--sl-color-accent);
+  }
+  .btn--primary {
+    border-color: var(--sl-color-accent);
+    background: var(--sl-color-accent);
+    color: #fff;
+  }
+  .legal {
+    margin-top: 1.75rem;
+    text-align: center;
+    color: var(--sl-color-gray-3);
+    font-size: var(--sl-text-xs);
+  }
+  .legal ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.4rem 1.25rem;
+    margin: 0 0 0.75rem;
+    padding: 0;
+    list-style: none;
+  }
+  .legal a {
+    color: var(--sl-color-gray-2);
+    text-decoration: none;
+  }
+  .legal a:hover {
+    color: var(--sl-color-accent-high);
+    text-decoration: underline;
+  }
+  .legal p {
+    margin: 0;
+  }
+</style>
