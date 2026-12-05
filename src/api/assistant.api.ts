@@ -18,11 +18,11 @@ export class AssistantApiError extends Error {
 
 const replySchema = z.object({
   reply: z.string().min(1),
-  intent: z.string().default('answer'),
-  confidence: z.number().default(0),
-  handoff: z.boolean().default(false),
-  suggestions: z.array(z.string()).default([]),
-  bot_name: z.string().default(''),
+  intent: z.string().nullish().transform((v) => v ?? 'answer'),
+  confidence: z.number().nullish().transform((v) => v ?? 0),
+  handoff: z.boolean().nullish().transform((v) => v ?? false),
+  suggestions: z.array(z.string()).nullish().transform((v) => v ?? []),
+  bot_name: z.string().nullish().transform((v) => v ?? ''),
 });
 
 export async function askAssistant(message: string): Promise<AssistantReply> {
