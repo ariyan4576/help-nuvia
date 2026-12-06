@@ -42,12 +42,21 @@ export default defineConfig({
            autogenerate: { directory: 'account-login/editing-profile' },
     },
                {
-          label: 'Feed, Reels & Stories',
-          translations: { bn: 'ফিড, রিলস ও স্টোরি' },
-        items: [
-        { slug: 'feed-reels-stories/creating-a-post' },
-        { slug: 'feed-reels-stories/nuvia-stories' },
+  label: 'Feed, Reels & Stories',
+  translations: { bn: 'ফিড, রিলস ও স্টোরি' },
+  items: [
+    { slug: 'feed-reels-stories/creating-a-post' },
+    { slug: 'feed-reels-stories/creating-a-reel' },
+    { slug: 'feed-reels-stories/nuvia-stories' },
+    { slug: 'feed-reels-stories/searching-on-nuvia' },
   ],
 },
+{
+  label: 'Messages & Circle',
+  translations: { bn: 'মেসেজ ও সার্কেল' },
+  items: [
+    { slug: 'messages-circle/understanding-circle' },
+    { slug: 'messages-circle/sending-and-accepting-circle-requests' },
+    { slug: 'messages-circle/managing-your-circle-members' },
   ],
 },
