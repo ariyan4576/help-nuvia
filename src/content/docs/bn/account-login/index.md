@@ -5,6 +5,7 @@ description: সাইন ইন, পাসওয়ার্ড ও অ্য�
 
 সাইন ইন এবং অ্যাকাউন্টের নিরাপত্তা নিয়ে সাহায্য পান।
 
+- [কীভাবে অ্যাকাউন্ট খুলবেন](/bn/account-login/how-to-create-an-account/)
 - [কীভাবে লগইন করবেন](/bn/account-login/how-to-log-in/)
 - [পাসওয়ার্ড রিসেট করুন](/bn/account-login/reset-password/)
 - [অ্যাকাউন্ট ডিঅ্যাক্টিভেট করুন](/bn/account-login/deactivate-account/)
