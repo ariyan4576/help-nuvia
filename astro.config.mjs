@@ -41,5 +41,13 @@ export default defineConfig({
            translations: { bn: 'প্রোফাইল এডিট করা' },
            autogenerate: { directory: 'account-login/editing-profile' },
     },
+               {
+          label: 'Feed, Reels & Stories',
+          translations: { bn: 'ফিড, রিলস ও স্টোরি' },
+        items: [
+        { slug: 'feed-reels-stories/creating-a-post' },
+        { slug: 'feed-reels-stories/nuvia-stories' },
+  ],
+},
   ],
 },
