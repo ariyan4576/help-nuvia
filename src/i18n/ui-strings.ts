@@ -40,7 +40,7 @@ const en: UiStrings = {
   },
   footer: {
     stillNeedHelp: 'Still need help?',
-    stillNeedHelpText: 'If something is not working, report it from inside the Nuvia app so our team can look into it.',
+        stillNeedHelpText: 'Cannot find what you are looking for? Our support team is happy to help.',
     reportInApp: 'Report a problem in the app',
     contactUs: 'Contact us',
     privacy: 'Privacy Policy',
@@ -77,7 +77,7 @@ const bn: UiStrings = {
   },
   footer: {
     stillNeedHelp: 'এখনও সাহায্য লাগবে?',
-    stillNeedHelpText: 'কিছু কাজ না করলে Nuvia অ্যাপের ভেতর থেকেই রিপোর্ট করুন, আমাদের টিম দেখবে।',
+  stillNeedHelpText: 'যা খুঁজছেন তা পাননি? আমাদের সাপোর্ট টিম সাহায্য করতে প্রস্তুত।',
     reportInApp: 'অ্যাপে সমস্যা রিপোর্ট করুন',
     contactUs: 'যোগাযোগ করুন',
     privacy: 'প্রাইভেসি পলিসি',
