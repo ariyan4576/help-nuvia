@@ -14,6 +14,7 @@ export default defineConfig({
       title: { en: 'Nuvia Help Center', bn: 'Nuvia হেল্প সেন্টার' },
       favicon: '/favicon.png',
       credits: false,
+      routeMiddleware: './src/routeData.ts',
       pagination: false,
       defaultLocale: 'en',
       locales: {
