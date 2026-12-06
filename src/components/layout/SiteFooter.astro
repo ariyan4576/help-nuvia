@@ -1,14 +1,15 @@
 ---
 import Default from '@astrojs/starlight/components/Footer.astro';
-import { LifeBuoy, Flag, Mail } from 'lucide-react';
+import { LifeBuoy, Mail } from 'lucide-react';
+import ArticleFeedbackWidget from '@/components/feedback/ArticleFeedbackWidget';
 import { SITE, toLocale } from '@/config/site.config';
 import { getUiStrings } from '@/i18n/ui-strings';
-import ArticleFeedbackWidget from '@/components/feedback/ArticleFeedbackWidget';
 
 const locale = toLocale(Astro.locals.starlightRoute.locale);
 const ui = getUiStrings(locale);
 const year = new Date().getFullYear();
 
+// Only article pages get the feedback widget (not the home page or topic index pages)
 const pathParts = Astro.url.pathname.split('/').filter(Boolean);
 const articleSlug = pathParts.slice(1).join('/');
 const showFeedback = pathParts.length >= 3 && pathParts[0] === locale;
@@ -38,27 +39,23 @@ const legalLinks = [
 }
 
 <section class="help-cta" aria-labelledby="help-cta-title" hidden={isContactPage}>
-  <span class="help-cta__icon">
-    <LifeBuoy size={22} aria-hidden="true" />
-  </span>
-  <div class="help-cta__body">
-    <h2 id="help-cta-title">{ui.footer.stillNeedHelp}</h2>
-    <p>{ui.footer.stillNeedHelpText}</p>
+  <div class="help-cta__head">
+    <span class="help-cta__icon">
+      <LifeBuoy size={22} aria-hidden="true" />
+    </span>
+    <div class="help-cta__body">
+      <h2 id="help-cta-title">{ui.footer.stillNeedHelp}</h2>
+      <p>{ui.footer.stillNeedHelpText}</p>
+    </div>
   </div>
-  <div class="help-cta__actions">
-    <a class="btn btn--primary" href={appLink(SITE.paths.reportProblem)} rel="noopener">
-      <Flag size={16} aria-hidden="true" />
-      {ui.footer.reportInApp}
-    </a>
-    {
-      SITE.features.contactPage && (
-        <a class="btn" href={`/${locale}/contact/`}>
-          <Mail size={16} aria-hidden="true" />
-          {ui.footer.contactUs}
-        </a>
-      )
-    }
-  </div>
+  {
+    SITE.features.contactPage && (
+      <a class="help-cta__button" href={`/${locale}/contact/`}>
+        <Mail size={16} aria-hidden="true" />
+        {ui.footer.contactUs}
+      </a>
+    )
+  }
 </section>
 
 <nav class="legal" aria-label="Legal">
@@ -78,30 +75,31 @@ const legalLinks = [
   .help-cta[hidden] {
     display: none;
   }
-
   .help-cta {
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 1rem 1.25rem;
+    flex-direction: column;
+    gap: 1.1rem;
     margin-top: 2.5rem;
     padding: 1.25rem 1.5rem;
     border: 1px solid var(--sl-color-gray-5);
     border-radius: 0.9rem;
     background: var(--sl-color-gray-6);
   }
+  .help-cta__head {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+  }
   .help-cta__icon {
     display: flex;
     align-items: center;
     justify-content: center;
+    flex-shrink: 0;
     width: 2.75rem;
     height: 2.75rem;
     border-radius: 999px;
     background: var(--sl-color-accent-low);
     color: var(--sl-color-accent-high);
-  }
-  .help-cta__body {
-    flex: 1 1 16rem;
   }
   .help-cta__body h2 {
     margin: 0;
@@ -112,31 +110,31 @@ const legalLinks = [
     margin: 0.25rem 0 0;
     color: var(--sl-color-gray-2);
     font-size: var(--sl-text-sm);
+    line-height: 1.55;
   }
-  .help-cta__actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.6rem;
-  }
-  .btn {
+  .help-cta__button {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 0.45rem;
-    padding: 0.55rem 1rem;
-    border: 1px solid var(--sl-color-gray-4);
+    padding: 0.65rem 1.25rem;
+    border: 1px solid var(--sl-color-accent);
     border-radius: 999px;
-    color: var(--sl-color-white);
+    background: var(--sl-color-accent);
+    color: #fff;
     font-size: var(--sl-text-sm);
     font-weight: 600;
     text-decoration: none;
   }
-  .btn:hover {
-    border-color: var(--sl-color-accent);
+  .help-cta__button:hover {
+    filter: brightness(1.08);
   }
-  .btn--primary {
-    border-color: var(--sl-color-accent);
-    background: var(--sl-color-accent);
-    color: #fff;
+  @media (min-width: 40rem) {
+    .help-cta {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
   }
   .legal {
     margin-top: 1.75rem;
