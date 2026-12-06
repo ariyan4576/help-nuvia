@@ -24,3 +24,15 @@
     --sl-text-h3: 1.25rem;
   }
 }
+
+/* Mobile menu button: plain three-line icon, no circle */
+starlight-menu-button > button {
+  background: transparent !important;
+  box-shadow: none !important;
+  border-radius: 0.5rem !important;
+  color: var(--sl-color-white) !important;
+}
+
+starlight-menu-button > button:hover {
+  background: var(--sl-color-gray-6) !important;
+}
