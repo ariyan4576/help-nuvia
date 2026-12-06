@@ -10,3 +10,17 @@
   --sl-color-accent: #4f46e5;
   --sl-color-accent-high: #312e81;
 }
+
+/* Article headings: keep section titles clearly smaller than the page title */
+:root {
+  --sl-text-h2: 1.4rem;
+  --sl-text-h3: 1.15rem;
+  --sl-text-h4: 1rem;
+}
+
+@media (min-width: 50em) {
+  :root {
+    --sl-text-h2: 1.6rem;
+    --sl-text-h3: 1.25rem;
+  }
+}
