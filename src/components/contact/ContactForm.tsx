@@ -179,7 +179,7 @@ export default function ContactForm({ locale, strings, responseDays, privacyHref
           <input
             id="contact-username"
             type="text"
-            autoComplete="username"
+            autoComplete="off"
             autoCapitalize="none"
             spellCheck={false}
             {...register('username')}
