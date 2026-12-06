@@ -29,6 +29,11 @@ export default defineConfig({
           translations: { bn: 'শুরু করুন' },
           autogenerate: { directory: 'getting-started' },
         },
+          {
+           label: 'Account & login',
+           translations: { bn: 'অ্যাকাউন্ট ও লগইন' },
+           autogenerate: { directory: 'account-login' },
+         },
       ],
     }),
   ],
