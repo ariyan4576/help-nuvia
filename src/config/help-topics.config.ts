@@ -1,5 +1,4 @@
 import {
-  Rocket,
   KeyRound,
   Clapperboard,
   MessageCircle,
@@ -21,24 +20,14 @@ export interface HelpTopic {
 
 export const HELP_TOPICS: readonly HelpTopic[] = [
   {
-    slug: 'getting-started',
-    icon: Rocket,
-    published: true,
-    title: { en: 'Getting started', bn: 'শুরু করুন' },
-    description: {
-      en: 'Create your account and learn the basics.',
-      bn: 'অ্যাকাউন্ট খুলুন এবং মূল বিষয়গুলো জানুন।',
-    },
-  },
-  {
     slug: 'account-login',
     icon: KeyRound,
     published: true,
     title: { en: 'Account & login', bn: 'অ্যাকাউন্ট ও লগইন' },
     description: {
-      en: 'Sign in, passwords and account settings.',
-      bn: 'সাইন ইন, পাসওয়ার্ড ও অ্যাকাউন্ট সেটিংস।',
-    },
+  en: 'Create an account, sign in and manage your profile.',
+  bn: 'অ্যাকাউন্ট খুলুন, সাইন ইন করুন এবং প্রোফাইল পরিচালনা করুন।',
+},
   },
   {
     slug: 'feed-reels-stories',
