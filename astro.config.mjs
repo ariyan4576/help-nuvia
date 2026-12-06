@@ -32,9 +32,14 @@ export default defineConfig({
           {
            label: 'Account & login',
            translations: { bn: 'অ্যাকাউন্ট ও লগইন' },
-           autogenerate: { directory: 'account-login' },
-         },
-      ],
-    }),
+           items: [
+         { slug: 'account-login/how-to-log-in' },
+         { slug: 'account-login/reset-password' },
+         { slug: 'account-login/deactivate-account' },
+         {
+           label: 'Editing profile',
+           translations: { bn: 'প্রোফাইল এডিট করা' },
+           autogenerate: { directory: 'account-login/editing-profile' },
+    },
   ],
-});
+},
