@@ -14,6 +14,7 @@ export default defineConfig({
       title: { en: 'Nuvia Help Center', bn: 'Nuvia হেল্প সেন্টার' },
       favicon: '/favicon.png',
       credits: false,
+      pagination: false,
       defaultLocale: 'en',
       locales: {
         en: { label: 'English', lang: 'en' },
