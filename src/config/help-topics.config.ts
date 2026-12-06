@@ -33,7 +33,7 @@ export const HELP_TOPICS: readonly HelpTopic[] = [
   {
     slug: 'account-login',
     icon: KeyRound,
-    published: false,
+    published: true,
     title: { en: 'Account & login', bn: 'অ্যাকাউন্ট ও লগইন' },
     description: {
       en: 'Sign in, passwords and account settings.',
