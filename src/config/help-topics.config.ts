@@ -61,7 +61,7 @@ export const HELP_TOPICS: readonly HelpTopic[] = [
   {
     slug: 'messages-circle',
     icon: MessageCircle,
-    published: false,
+    published: true,
     title: { en: 'Messages & Circle', bn: 'মেসেজ ও সার্কেল' },
     description: {
       en: 'Chat and connect with friends.',
