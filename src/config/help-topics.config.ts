@@ -43,7 +43,7 @@ export const HELP_TOPICS: readonly HelpTopic[] = [
   {
     slug: 'feed-reels-stories',
     icon: Clapperboard,
-    published: false,
+    published: true,
     title: { en: 'Feed, Reels & Stories', bn: 'ফিড, রিলস ও স্টোরি' },
     description: {
       en: 'Post, watch and share on Nuvia.',
