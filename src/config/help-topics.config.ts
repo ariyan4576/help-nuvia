@@ -41,14 +41,6 @@ export const HELP_TOPICS: readonly HelpTopic[] = [
     },
   },
   {
-  label: 'Feed, Reels & Stories',
-  translations: { bn: 'ফিড, রিলস ও স্টোরি' },
-  items: [
-    { slug: 'feed-reels-stories/creating-a-post' },
-    { slug: 'feed-reels-stories/nuvia-stories' },
-  ],
-},
-  {
     slug: 'feed-reels-stories',
     icon: Clapperboard,
     published: true,
