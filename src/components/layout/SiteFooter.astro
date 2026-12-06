@@ -1,6 +1,6 @@
 ---
 import Default from '@astrojs/starlight/components/Footer.astro';
-import { ArrowUp, LifeBuoy, Mail } from 'lucide-react';
+import { ArrowUp } from 'lucide-react';
 import ArticleFeedbackWidget from '@/components/feedback/ArticleFeedbackWidget';
 import { SITE, toLocale } from '@/config/site.config';
 import { getUiStrings } from '@/i18n/ui-strings';
@@ -41,19 +41,10 @@ const backToTopLabel = locale === 'bn' ? 'উপরে ফিরে যান' :
 }
 
 <section class="help-cta" aria-labelledby="help-cta-title" hidden={isContactPage}>
-  <div class="help-cta__head">
-    <span class="help-cta__icon">
-      <LifeBuoy size={22} aria-hidden="true" />
-    </span>
-    <div class="help-cta__body">
-      <h2 id="help-cta-title">{ui.footer.stillNeedHelp}</h2>
-      <p>{ui.footer.stillNeedHelpText}</p>
-    </div>
-  </div>
+  <h2 id="help-cta-title">{ui.footer.stillNeedHelp}</h2>
   {
     SITE.features.contactPage && (
       <a class="help-cta__button" href={`/${locale}/contact/`}>
-        <Mail size={16} aria-hidden="true" />
         {ui.footer.contactUs}
       </a>
     )
@@ -97,63 +88,39 @@ const backToTopLabel = locale === 'bn' ? 'উপরে ফিরে যান' :
   .help-cta {
     display: flex;
     flex-direction: column;
-    gap: 1.1rem;
-    margin-top: 2.5rem;
-    padding: 1.25rem 1.5rem;
-    border: 1px solid var(--sl-color-gray-5);
-    border-radius: 0.9rem;
-    background: var(--sl-color-gray-6);
-  }
-  .help-cta__head {
-    display: flex;
-    align-items: flex-start;
-    gap: 1rem;
-  }
-  .help-cta__icon {
-    display: flex;
     align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    width: 2.75rem;
-    height: 2.75rem;
-    border-radius: 999px;
-    background: var(--sl-color-accent-low);
-    color: var(--sl-color-accent-high);
+    gap: 1.5rem;
+    margin-top: 3.5rem;
+    padding: 0.5rem 0 1rem;
+    text-align: center;
   }
-  .help-cta__body h2 {
+  .help-cta h2 {
     margin: 0;
-    font-size: var(--sl-text-lg);
+    font-size: clamp(1.6rem, 6vw, 2.1rem);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
     color: var(--sl-color-white);
-  }
-  .help-cta__body p {
-    margin: 0.25rem 0 0;
-    color: var(--sl-color-gray-2);
-    font-size: var(--sl-text-sm);
-    line-height: 1.55;
   }
   .help-cta__button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.45rem;
-    padding: 0.65rem 1.25rem;
-    border: 1px solid var(--sl-color-accent);
+    padding: 0.95rem 2.25rem;
     border-radius: 999px;
     background: var(--sl-color-accent);
     color: #fff;
-    font-size: var(--sl-text-sm);
-    font-weight: 600;
+    font-size: 1.05rem;
+    font-weight: 700;
     text-decoration: none;
+    transition: filter 0.15s ease;
   }
   .help-cta__button:hover {
-    filter: brightness(1.08);
+    filter: brightness(1.1);
   }
-  @media (min-width: 40rem) {
-    .help-cta {
-      flex-direction: row;
-      align-items: center;
-      justify-content: space-between;
-    }
+  .help-cta__button:focus-visible {
+    outline: 2px solid var(--sl-color-accent-high);
+    outline-offset: 3px;
   }
   .legal {
     margin-top: 1.75rem;
@@ -181,7 +148,6 @@ const backToTopLabel = locale === 'bn' ? 'উপরে ফিরে যান' :
   .legal p {
     margin: 0;
   }
-
   .back-to-top {
     position: fixed;
     right: 1.25rem;
@@ -220,5 +186,4 @@ const backToTopLabel = locale === 'bn' ? 'উপরে ফিরে যান' :
       transition: none;
     }
   }
-
 </style>
