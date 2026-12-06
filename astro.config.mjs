@@ -24,15 +24,13 @@ export default defineConfig({
         Footer: './src/components/layout/SiteFooter.astro',
       },
       sidebar: [
-        {
-          label: 'Getting started',
-          translations: { bn: 'শুরু করুন' },
-          autogenerate: { directory: 'getting-started' },
-        },
+        
         {
           label: 'Account & login',
           translations: { bn: 'অ্যাকাউন্ট ও লগইন' },
+          
           items: [
+            { slug: 'account-login/how-to-create-an-account' },
             { slug: 'account-login/how-to-log-in' },
             { slug: 'account-login/reset-password' },
             { slug: 'account-login/deactivate-account' },
