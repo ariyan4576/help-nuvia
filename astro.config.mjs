@@ -13,6 +13,13 @@ export default defineConfig({
     starlight({
       title: { en: 'Nuvia Help Center', bn: 'Nuvia হেল্প সেন্টার' },
       favicon: '/favicon.png',
+            favicon: '/favicon.png',
+      head: [
+        { tag: 'link', attrs: { rel: 'manifest', href: '/site.webmanifest' } },
+        { tag: 'link', attrs: { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' } },
+        { tag: 'meta', attrs: { name: 'theme-color', content: '#4F46E5' } },
+        { tag: 'meta', attrs: { name: 'mobile-web-app-capable', content: 'yes' } },
+      ],
       credits: false,
       routeMiddleware: './src/routeData.ts',
       pagination: false,
